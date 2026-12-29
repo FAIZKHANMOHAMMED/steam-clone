@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Steam — Static Store Demo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171a21'/%3E%3Cpath d='M32 4C17.2 4 5.1 15.5 4.1 30.1l15.2 6.3a8.2 8.2 0 0 1 4.6-1.4c.2 0 .4 0 .6.1l6.8-9.8v-.1c0-6.2 5-11.2 11.2-11.2s11.2 5 11.2 11.2-5 11.2-11.2 11.2h-.2l-9.7 6.9v.5c0 4.5-3.7 8.2-8.2 8.2-3.9 0-7.2-2.8-8-6.5L5.2 41.1C9 52.1 19.6 60 32 60c15.5 0 28-12.5 28-28S47.5 4 32 4z' fill='%23c5c3c0'/%3E%3Ccircle cx='42.5' cy='25.2' r='7.4' fill='%23171a21'/%3E%3Ccircle cx='42.5' cy='25.2' r='5' fill='%23c5c3c0'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Global Steam Header -->
+  <header class="global-header" role="banner">
+    <div class="global-header-inner">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="#store" class="brand-logo" data-nav="store" aria-label="Steam Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="steamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f1f5f9" />
+              <stop offset="100%" stop-color="#a8b5c2" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#steamGrad)" d="M32 3C16.8 3 4.3 14.8 3.1 29.7l15.7 6.5a8.4 8.4 0 0 1 4.7-1.4h.6l6.9-10v-.2c0-6.3 5.1-11.5 11.5-11.5S54 18.2 54 24.6s-5.1 11.5-11.5 11.5h-.2l-9.9 7v.5c0 4.6-3.8 8.4-8.4 8.4-4 0-7.4-2.9-8.2-6.7L4.4 40.6C8.1 52.4 19 61 32 61c16 0 29-13 29-29S48 3 32 3zm-1.1 39.9-3.6-1.5a6.3 6.3 0 0 0 3.7 7.6 6.3 6.3 0 0 0 8.2-3.4 6.2 6.2 0 0 0 0-4.9 6.2 6.2 0 0 0-3.5-3.4 6.3 6.3 0 0 0-4.6-.1l3.7 1.5a4.6 4.6 0 0 1-3.6 8.5l-.3-.3zm11.6-26a7.7 7.7 0 0 0-7.7 7.7 7.7 7.7 0 0 0 7.7 7.7 7.7 7.7 0 0 0 7.7-7.7 7.7 7.7 0 0 0-7.7-7.7zm0 12.8a5.1 5.1 0 1 1 0-10.2 5.1 5.1 0 0 1 0 10.2z" />
+        </svg>
+        <span class="brand-wordmark">STEAM</span>
+      </a>
+
+      <nav class="global-nav" id="global-nav" aria-label="Global Navigation">
+        <a href="#store" class="global-nav-link active" data-nav="store">STORE</a>
+        <a href="#library" class="global-nav-link" data-nav="library">LIBRARY</a>
+        <a href="#community" class="global-nav-link" data-nav="community">COMMUNITY</a>
+        <a href="#news" class="global-nav-link" data-nav="news">NEWS</a>
+        <a href="#about" class="global-nav-link" data-nav="about">ABOUT</a>
+        <a href="#support" class="global-nav-link" data-nav="support">SUPPORT</a>
+      </nav>
+
+      <div class="global-actions">
+        <button class="install-steam-btn" id="install-steam-btn" type="button">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <path fill="currentColor" d="M8.5 1h-1v7.293L5.354 6.146l-.708.708L8 10.207l3.354-3.353-.708-.708L8.5 8.293V1zM2 12v2h12v-2h-1v1H3v-1H2z"/>
+          </svg>
+          <span>Install Steam</span>
+        </button>
+
+        <div class="notif-wrap">
+          <button class="icon-action-btn" id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zm.995-14.901a1 1 0 1 0-1.99 0A5.002 5.002 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901z"/>
+            </svg>
+            <span class="badge-dot" id="notif-dot"></span>
+          </button>
+          <div class="header-popover" id="notif-popover" hidden>
+            <div class="popover-head">
+              <strong>Notifications</strong>
+              <button type="button" class="link-mini" id="mark-notifs-read">Mark all read</button>
+            </div>
+            <div id="notif-list" class="notif-list"></div>
+          </div>
+        </div>
+
+        <div class="account-wrap">
+          <button class="account-btn" id="account-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            <span class="avatar-chip" id="header-avatar">KV</span>
+            <span class="account-meta">
+              <span class="account-name" id="header-username">Kestrel_V</span>
+              <span class="account-wallet" id="header-wallet">$64.50</span>
+            </span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="header-popover account-popover" id="account-popover" hidden>
+            <div class="account-popover-head">
+              <span class="avatar-chip lg" id="popover-avatar">KV</span>
+              <div>
+                <div class="popover-user" id="popover-username">Kestrel_V</div>
+                <div class="popover-status"><span class="online-dot"></span> Online • Level <span id="popover-level">24</span></div>
+              </div>
+            </div>
+            <div class="popover-section">
+              <button type="button" class="popover-item" data-nav="library">My Library</button>
+              <button type="button" class="popover-item" data-nav="wishlist">Wishlist (<span id="popover-wishlist-count">0</span>)</button>
+              <button type="button" class="popover-item" id="open-wallet-btn">Wallet &amp; Funds (<span id="popover-wallet">$64.50</span>)</button>
+              <button type="button" class="popover-item" id="switch-profile-btn">Switch Account</button>
+            </div>
+            <div class="popover-section">
+              <label class="popover-label" for="currency-select">Store Currency</label>
+              <select id="currency-select" class="currency-select">
+                <option value="USD">USD — $</option>
+                <option value="EUR">EUR — €</option>
+                <option value="GBP">GBP — £</option>
+                <option value="INR">INR — ₹</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Store Sub-Navigation Bar -->
+  <div class="store-subnav-shell" id="store-subnav-shell">
+    <div class="store-subnav-utility">
+      <div class="store-subnav-utility-inner">
+        <a href="#wishlist" class="utility-pill wishlist-pill" data-nav="wishlist">
+          Wishlist (<span id="wishlist-count">0</span>)
+        </a>
+        <button type="button" class="utility-pill cart-pill" id="open-cart-btn">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+          </svg>
+          Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <nav class="store-subnav" aria-label="Store Navigation">
+      <div class="store-subnav-links">
+        <div class="subnav-dropdown-wrap">
+          <button type="button" class="subnav-link" data-nav="store" data-scroll-top="true">Your Store</button>
+          <div class="subnav-menu">
+            <button type="button" data-filter-tab="trending">Home</button>
+            <button type="button" data-action="discovery-queue">Discovery Queue</button>
+            <button type="button" data-nav="wishlist">Wishlist</button>
+            <button type="button" data-nav="news">News &amp; Events</button>
+          </div>
+        </div>
+        <div class="subnav-dropdown-wrap">
+          <button type="button" class="subnav-link" data-filter-tab="trending">New &amp; Noteworthy</button>
+          <div class="subnav-menu">
+            <button type="button" data-filter-tab="top">Top Sellers</button>
+            <button type="button" data-filter-tab="trending">New &amp; Trending</button>
+            <button type="button" data-filter-tab="specials">Special Offers</button>
+            <button type="button" data-filter-tab="upcoming">Popular Upcoming</button>
+            <button type="button" data-filter-tab="free">Free to Play</button>
+          </div>
+        </div>
+        <div class="subnav-dropdown-wrap">
+          <button type="button" class="subnav-link">Categories</button>
+          <div class="subnav-menu mega-menu" id="categories-mega-menu">
+            <div>
+              <div class="mega-heading">GENRES</div>
+              <button type="button" data-genre="Action">Action</button>
+              <button type="button" data-genre="RPG">RPG</button>
+              <button type="button" data-genre="Strategy">Strategy</button>
+              <button type="button" data-genre="Simulation">Simulation</button>
+              <button type="button" data-genre="Horror">Horror</button>
+            </div>
+            <div>
+              <div class="mega-heading">PLAYER MODES</div>
+              <button type="button" data-genre="Co-op">Co-op</button>
+              <button type="button" data-genre="Singleplayer">Singleplayer</button>
+              <button type="button" data-genre="Multiplayer">Multiplayer</button>
+              <button type="button" data-genre="Indie">Indie</button>
+              <button type="button" data-genre="Racing">Racing</button>
+            </div>
+            <div>
+              <div class="mega-heading">SPECIAL SECTIONS</div>
+              <button type="button" data-filter-tab="free">Free to Play</button>
+              <button type="button" data-filter-tab="specials">On Sale Now</button>
+              <button type="button" data-genre="Deck Verified">Great on Deck</button>
+              <button type="button" data-filter-tab="upcoming">Pre-Purchase</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="subnav-link" data-filter-tab="specials">Specials</button>
+        <button type="button" class="subnav-link" data-nav="news">News</button>
+        <button type="button" class="subnav-link" data-nav="community">Community Hub</button>
+      </div>
+
+      <div class="store-search-wrap" role="search">
+        <input
+          type="search"
+          id="store-search-input"
+          class="store-search-input"
+          placeholder="search the store (press /)"
+          autocomplete="off"
+          aria-label="Search the store"
+        />
+        <button type="button" class="store-search-btn" id="store-search-btn" aria-label="Search">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+          </svg>
+        </button>
+        <div class="search-autocomplete" id="search-autocomplete" hidden></div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Dynamic Content -->
+  <main id="main-content" class="main-content">
+    <!-- STORE VIEW -->
+    <section id="view-store" class="view-section active" aria-label="Steam Store Home">
+      <!-- Seasonal Sale Banner -->
+      <div class="seasonal-banner" id="seasonal-banner">
+        <div class="seasonal-banner-inner">
+          <div class="seasonal-banner-text">
+            <span class="season-pill">WINTER SALE</span>
+            <strong>Up to 60% Off Featured Titles</strong>
+            <span class="season-sub">Bonus code <code>WINTER10</code> takes an extra 10% off your cart • Demo Storefront</span>
+          </div>
+          <div class="seasonal-banner-actions">
+            <span class="season-countdown" id="season-countdown">Ends in 06d 14h 22m 08s</span>
+            <button type="button" class="btn-season" id="browse-sale-btn">Browse Deals</button>
+            <button type="button" class="banner-close" id="close-season-banner" aria-label="Dismiss banner">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-layout-grid">
+        <!-- Classic Left Sidebar -->
+        <aside class="store-sidebar" aria-label="Browse Categories">
+          <div class="sidebar-card gift-card">
+            <div class="gift-card-art">
+              <span class="gift-badge">STEAM</span>
+              <span class="gift-label">GIFT CARDS</span>
+            </div>
+            <div class="gift-card-copy">
+              <strong>Give the Gift of Game</strong>
+              <button type="button" class="sidebar-inline-link" id="sidebar-wallet-btn">Add Wallet Funds →</button>
+            </div>
+          </div>
+
+          <div class="sidebar-group">
+            <h3>DISCOVERY QUEUES</h3>
+            <button type="button" class="sidebar-link" data-action="discovery-queue">Recommendations</button>
+            <button type="button" class="sidebar-link" data-filter-tab="trending">New Releases</button>
+          </div>
+
+          <div class="sidebar-group">
+            <h3>BROWSE CATEGORIES</h3>
+            <button type="button" class="sidebar-link" data-filter-tab="top">Top Sellers</button>
+            <button type="button" class="sidebar-link" data-filter-tab="trending">New &amp; Trending</button>
+            <button type="button" class="sidebar-link" data-filter-tab="upcoming">Upcoming</button>
+            <button type="button" class="sidebar-link" data-filter-tab="specials">Specials</button>
+            <button type="button" class="sidebar-link" data-filter-tab="free">Free to Play</button>
+            <button type="button" class="sidebar-link" data-genre="Deck Verified">Deck Verified</button>
+            <button type="button" class="sidebar-link" data-genre="Controller">Controller-Friendly</button>
+          </div>
+
+          <div class="sidebar-group">
+            <h3>BROWSE BY GENRE</h3>
+            <div id="sidebar-genres" class="sidebar-genres"></div>
+          </div>
+
+          <div class="sidebar-group" id="recently-viewed-group" hidden>
+            <h3>RECENTLY VIEWED</h3>
+            <div id="recently-viewed-list" class="recently-viewed-list"></div>
+          </div>
+        </aside>
+
+        <!-- Primary Store Column -->
+        <div class="store-main-column">
+          <!-- Featured & Recommended Carousel -->
+          <section class="store-block" aria-labelledby="featured-heading">
+            <div class="block-header">
+              <h2 id="featured-heading">FEATURED &amp; RECOMMENDED</h2>
+            </div>
+            <div class="carousel-frame featured-carousel" id="featured-carousel">
+              <button type="button" class="carousel-arrow prev" id="featured-prev" aria-label="Previous featured game">‹</button>
+              <div class="featured-stage" id="featured-stage"></div>
+              <button type="button" class="carousel-arrow next" id="featured-next" aria-label="Next featured game">›</button>
+            </div>
+            <div class="carousel-dots" id="featured-dots" role="tablist" aria-label="Featured slides"></div>
+          </section>
+
+          <!-- Special Offers Spotlight -->
+          <section class="store-block" aria-labelledby="specials-heading">
+            <div class="block-header">
+              <h2 id="specials-heading">SPECIAL OFFERS</h2>
+              <button type="button" class="block-more-btn" data-filter-tab="specials">BROWSE MORE</button>
+            </div>
+            <div class="carousel-frame specials-carousel">
+              <button type="button" class="carousel-arrow prev" id="specials-prev" aria-label="Previous special offers">‹</button>
+              <div class="specials-grid" id="specials-grid"></div>
+              <button type="button" class="carousel-arrow next" id="specials-next" aria-label="Next special offers">›</button>
+            </div>
+            <div class="carousel-dots" id="specials-dots" role="tablist" aria-label="Special offer pages"></div>
+          </section>
+
+          <!-- Browse by Category Colorful Tiles -->
+          <section class="store-block" aria-labelledby="categories-heading">
+            <div class="block-header">
+              <h2 id="categories-heading">BROWSE BY CATEGORY</h2>
+            </div>
+            <div class="category-tiles-grid" id="category-tiles-grid"></div>
+          </section>
+
+          <!-- Community Recommends Strip -->
+          <section class="store-block" aria-labelledby="community-strip-heading">
+            <div class="block-header">
+              <h2 id="community-strip-heading">COMMUNITY RECOMMENDS</h2>
+              <button type="button" class="block-more-btn" data-nav="community">COMMUNITY HUB</button>
+            </div>
+            <div class="community-spotlight" id="community-spotlight"></div>
+          </section>
+
+          <!-- Under $10 Shelf -->
+          <section class="store-block" aria-labelledby="under10-heading">
+            <div class="block-header">
+              <h2 id="under10-heading">UNDER <span id="under-price-label">$15</span></h2>
+              <button type="button" class="block-more-btn" data-filter-tab="specials">VIEW ALL DEALS</button>
+            </div>
+            <div class="mini-shelf-grid" id="under10-grid"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Full-Width Classic Steam Tabbed List + Right Hover Preview -->
+      <section class="catalog-band" id="catalog-band" aria-label="Catalog Tabs">
+        <div class="catalog-band-inner">
+          <div class="catalog-tabs-bar" role="tablist">
+            <button type="button" class="catalog-tab active" role="tab" data-tab="trending">New &amp; Trending</button>
+            <button type="button" class="catalog-tab" role="tab" data-tab="top">Top Sellers</button>
+            <button type="button" class="catalog-tab" role="tab" data-tab="upcoming">Popular Upcoming</button>
+            <button type="button" class="catalog-tab" role="tab" data-tab="specials">Specials</button>
+            <button type="button" class="catalog-tab" role="tab" data-tab="free">Free to Play</button>
+          </div>
+
+          <div class="active-filter-bar" id="active-filter-bar" hidden>
+            <span class="filter-label">Filtering by:</span>
+            <span class="filter-chip" id="active-filter-chip"></span>
+            <button type="button" class="clear-filter-btn" id="clear-filter-btn">Clear Filter</button>
+          </div>
+
+          <div class="catalog-split">
+            <div class="catalog-rows-wrap">
+              <div class="catalog-sort-bar">
+                <span id="catalog-result-count">Showing 11 titles</span>
+                <label class="sort-control">
+                  Sort by:
+                  <select id="catalog-sort-select">
+                    <option value="featured">Relevance</option>
+                    <option value="rating">User Reviews</option>
+                    <option value="price-asc">Lowest Price</option>
+                    <option value="price-desc">Highest Price</option>
+                    <option value="discount">Biggest Discount</option>
+                    <option value="release">Release Date</option>
+                  </select>
+                </label>
+              </div>
+              <div class="catalog-rows" id="catalog-rows"></div>
+            </div>
+
+            <aside class="catalog-preview" id="catalog-preview" aria-label="Hovered game preview"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Sign-in / Discovery Prompt -->
+      <section class="bottom-cta-band">
+        <h3>Looking for recommendations?</h3>
+        <p>Explore your personalized Discovery Queue or jump straight into your Library.</p>
+        <div class="bottom-cta-actions">
+          <button type="button" class="btn-steam-green" data-action="discovery-queue">Start Discovery Queue</button>
+          <button type="button" class="btn-steam-dark" data-nav="library">Open My Library</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- GAME DETAIL / STORE PAGE VIEW -->
+    <section id="view-game" class="view-section" aria-label="Game Store Page" hidden>
+      <div id="game-detail-container"></div>
+    </section>
+
+    <!-- LIBRARY VIEW -->
+    <section id="view-library" class="view-section" aria-label="My Game Library" hidden>
+      <div id="library-container"></div>
+    </section>
+
+    <!-- WISHLIST VIEW -->
+    <section id="view-wishlist" class="view-section" aria-label="My Wishlist" hidden>
+      <div id="wishlist-container"></div>
+    </section>
+
+    <!-- COMMUNITY VIEW -->
+    <section id="view-community" class="view-section" aria-label="Community Hub" hidden>
+      <div id="community-container"></div>
+    </section>
+
+    <!-- NEWS VIEW -->
+    <section id="view-news" class="view-section" aria-label="News & Events" hidden>
+      <div id="news-container"></div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view-section" aria-label="About Steam" hidden>
+      <div id="about-container"></div>
+    </section>
+
+    <!-- SUPPORT VIEW -->
+    <section id="view-support" class="view-section" aria-label="Steam Support" hidden>
+      <div id="support-container"></div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="global-footer" role="contentinfo">
+    <div class="global-footer-inner">
+      <div class="footer-rule"></div>
+      <div class="footer-top">
+        <div class="footer-brand-badge">STEAM DEMO</div>
+        <p>
+          © 2026 Static Steam Storefront Demo. Built with plain HTML5, CSS3, and vanilla JavaScript —
+          zero external frameworks, works offline. All game titles, studios, reviews, and local artwork
+          are original placeholders created for demonstration purposes.
+        </p>
+        <div class="footer-brand-badge outline">HTML5 • CSS3 • ES6</div>
+      </div>
+      <div class="footer-rule"></div>
+      <div class="footer-links">
+        <a href="#store" data-nav="store">Store Home</a>
+        <span>|</span>
+        <a href="#library" data-nav="library">Library</a>
+        <span>|</span>
+        <a href="#wishlist" data-nav="wishlist">Wishlist</a>
+        <span>|</span>
+        <a href="#community" data-nav="community">Community</a>
+        <span>|</span>
+        <a href="#news" data-nav="news">News</a>
+        <span>|</span>
+        <a href="#about" data-nav="about">About</a>
+        <span>|</span>
+        <a href="#support" data-nav="support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart" hidden>
+    <div class="drawer-header">
+      <h2>Your Shopping Cart</h2>
+      <button type="button" class="modal-close" id="close-cart-btn" aria-label="Close cart">×</button>
+    </div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-footer" id="cart-footer"></div>
+  </aside>
+
+  <!-- Generic Modal Shell (Discovery Queue, Wallet, Account Switch, Install, Lightbox, Article, Launch) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
