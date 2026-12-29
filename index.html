@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta description content="Steam Clone - Static Storeame=" />
+  <meta ame=" viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome to Steam — Static Store Demo</title>
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171a21'/%3E%3Cpath d='M32 4C17.2 4 5.1 15.5 4.1 30.1l15.2 6.3a8.2 8.2 0 0 1 4.6-1.4c.2 0 .4 0 .6.1l6.8-9.8v-.1c0-6.2 5-11.2 11.2-11.2s11.2 5 11.2 11.2-5 11.2-11.2 11.2h-.2l-9.7 6.9v.5c0 4.5-3.7 8.2-8.2 8.2-3.9 0-7.2-2.8-8-6.5L5.2 41.1C9 52.1 19.6 60 32 60c15.5 0 28-12.5 28-28S47.5 4 32 4z' fill='%23c5c3c0'/%3E%3Ccircle cx='42.5' cy='25.2' r='7.4' fill='%23171a21'/%3E%3Ccircle cx='42.5' cy='25.2' r='5' fill='%23c5c3c0'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171a21'/%3E%3Cpath d='M32 4C17.2 4 5.1 15.5 4.1 30.1l15.2 6.3a8.2 8.2 0 0 1 4.6-1.4c.2 0 .4 0 .6.1l6.8-9.8v-.1c0-6.2 5-11.2 11.2-11.2s11.2 5 11.2 11.2-5 11.2-11.2 11.2h-.2l-9.7 6.9v.5c0 4.5-3.7 8.2-8.2 8.2-3.9 0-7.2-2.8-8-6.5L5.2 41.1C9 52.1 19.6 60 32 60c15.5 0 28-12.5 28-28S47.5 4 32 4z' fill='%23c5c3c0'/%3E%3Ccircle cx='42.5' cy='25.2' r='7.4' fill='%23171a21'/%3E%3Ccircle cx='42.5' cy='25.2' r='5' fill='%23c5c3c0'/%3E%3C/svg%3E" />
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -25,7 +29,8 @@
               <stop offset="100%" stop-color="#a8b5c2" />
             </linearGradient>
           </defs>
-          <path fill="url(#steamGrad)" d="M32 3C16.8 3 4.3 14.8 3.1 29.7l15.7 6.5a8.4 8.4 0 0 1 4.7-1.4h.6l6.9-10v-.2c0-6.3 5.1-11.5 11.5-11.5S54 18.2 54 24.6s-5.1 11.5-11.5 11.5h-.2l-9.9 7v.5c0 4.6-3.8 8.4-8.4 8.4-4 0-7.4-2.9-8.2-6.7L4.4 40.6C8.1 52.4 19 61 32 61c16 0 29-13 29-29S48 3 32 3zm-1.1 39.9-3.6-1.5a6.3 6.3 0 0 0 3.7 7.6 6.3 6.3 0 0 0 8.2-3.4 6.2 6.2 0 0 0 0-4.9 6.2 6.2 0 0 0-3.5-3.4 6.3 6.3 0 0 0-4.6-.1l3.7 1.5a4.6 4.6 0 0 1-3.6 8.5l-.3-.3zm11.6-26a7.7 7.7 0 0 0-7.7 7.7 7.7 7.7 0 0 0 7.7 7.7 7.7 7.7 0 0 0 7.7-7.7 7.7 7.7 0 0 0-7.7-7.7zm0 12.8a5.1 5.1 0 1 1 0-10.2 5.1 5.1 0 0 1 0 10.2z" />
+          <path fill="url(#steamGrad)"
+            d="M32 3C16.8 3 4.3 14.8 3.1 29.7l15.7 6.5a8.4 8.4 0 0 1 4.7-1.4h.6l6.9-10v-.2c0-6.3 5.1-11.5 11.5-11.5S54 18.2 54 24.6s-5.1 11.5-11.5 11.5h-.2l-9.9 7v.5c0 4.6-3.8 8.4-8.4 8.4-4 0-7.4-2.9-8.2-6.7L4.4 40.6C8.1 52.4 19 61 32 61c16 0 29-13 29-29S48 3 32 3zm-1.1 39.9-3.6-1.5a6.3 6.3 0 0 0 3.7 7.6 6.3 6.3 0 0 0 8.2-3.4 6.2 6.2 0 0 0 0-4.9 6.2 6.2 0 0 0-3.5-3.4 6.3 6.3 0 0 0-4.6-.1l3.7 1.5a4.6 4.6 0 0 1-3.6 8.5l-.3-.3zm11.6-26a7.7 7.7 0 0 0-7.7 7.7 7.7 7.7 0 0 0 7.7 7.7 7.7 7.7 0 0 0 7.7-7.7 7.7 7.7 0 0 0-7.7-7.7zm0 12.8a5.1 5.1 0 1 1 0-10.2 5.1 5.1 0 0 1 0 10.2z" />
         </svg>
         <span class="brand-wordmark">STEAM</span>
       </a>
@@ -42,7 +47,8 @@
       <div class="global-actions">
         <button class="install-steam-btn" id="install-steam-btn" type="button">
           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-            <path fill="currentColor" d="M8.5 1h-1v7.293L5.354 6.146l-.708.708L8 10.207l3.354-3.353-.708-.708L8.5 8.293V1zM2 12v2h12v-2h-1v1H3v-1H2z"/>
+            <path fill="currentColor"
+              d="M8.5 1h-1v7.293L5.354 6.146l-.708.708L8 10.207l3.354-3.353-.708-.708L8.5 8.293V1zM2 12v2h12v-2h-1v1H3v-1H2z" />
           </svg>
           <span>Install Steam</span>
         </button>
@@ -50,7 +56,8 @@
         <div class="notif-wrap">
           <button class="icon-action-btn" id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false">
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-              <path fill="currentColor" d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zm.995-14.901a1 1 0 1 0-1.99 0A5.002 5.002 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901z"/>
+              <path fill="currentColor"
+                d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zm.995-14.901a1 1 0 1 0-1.99 0A5.002 5.002 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901z" />
             </svg>
             <span class="badge-dot" id="notif-dot"></span>
           </button>
@@ -77,13 +84,16 @@
               <span class="avatar-chip lg" id="popover-avatar">KV</span>
               <div>
                 <div class="popover-user" id="popover-username">Kestrel_V</div>
-                <div class="popover-status"><span class="online-dot"></span> Online • Level <span id="popover-level">24</span></div>
+                <div class="popover-status"><span class="online-dot"></span> Online • Level <span
+                    id="popover-level">24</span></div>
               </div>
             </div>
             <div class="popover-section">
               <button type="button" class="popover-item" data-nav="library">My Library</button>
-              <button type="button" class="popover-item" data-nav="wishlist">Wishlist (<span id="popover-wishlist-count">0</span>)</button>
-              <button type="button" class="popover-item" id="open-wallet-btn">Wallet &amp; Funds (<span id="popover-wallet">$64.50</span>)</button>
+              <button type="button" class="popover-item" data-nav="wishlist">Wishlist (<span
+                  id="popover-wishlist-count">0</span>)</button>
+              <button type="button" class="popover-item" id="open-wallet-btn">Wallet &amp; Funds (<span
+                  id="popover-wallet">$64.50</span>)</button>
               <button type="button" class="popover-item" id="switch-profile-btn">Switch Account</button>
             </div>
             <div class="popover-section">
@@ -110,7 +120,8 @@
         </a>
         <button type="button" class="utility-pill cart-pill" id="open-cart-btn">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path fill="currentColor" d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+            <path fill="currentColor"
+              d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
           </svg>
           Cart (<span id="cart-count">0</span>)
         </button>
@@ -172,17 +183,12 @@
       </div>
 
       <div class="store-search-wrap" role="search">
-        <input
-          type="search"
-          id="store-search-input"
-          class="store-search-input"
-          placeholder="search the store (press /)"
-          autocomplete="off"
-          aria-label="Search the store"
-        />
+        <input type="search" id="store-search-input" class="store-search-input" placeholder="search the store (press /)"
+          autocomplete="off" aria-label="Search the store" />
         <button type="button" class="store-search-btn" id="store-search-btn" aria-label="Search">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path fill="currentColor" d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+            <path fill="currentColor"
+              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
           </svg>
         </button>
         <div class="search-autocomplete" id="search-autocomplete" hidden></div>
@@ -200,7 +206,8 @@
           <div class="seasonal-banner-text">
             <span class="season-pill">WINTER SALE</span>
             <strong>Up to 60% Off Featured Titles</strong>
-            <span class="season-sub">Bonus code <code>WINTER10</code> takes an extra 10% off your cart • Demo Storefront</span>
+            <span class="season-sub">Bonus code <code>WINTER10</code> takes an extra 10% off your cart • Demo
+              Storefront</span>
           </div>
           <div class="seasonal-banner-actions">
             <span class="season-countdown" id="season-countdown">Ends in 06d 14h 22m 08s</span>
@@ -260,9 +267,11 @@
               <h2 id="featured-heading">FEATURED &amp; RECOMMENDED</h2>
             </div>
             <div class="carousel-frame featured-carousel" id="featured-carousel">
-              <button type="button" class="carousel-arrow prev" id="featured-prev" aria-label="Previous featured game">‹</button>
+              <button type="button" class="carousel-arrow prev" id="featured-prev"
+                aria-label="Previous featured game">‹</button>
               <div class="featured-stage" id="featured-stage"></div>
-              <button type="button" class="carousel-arrow next" id="featured-next" aria-label="Next featured game">›</button>
+              <button type="button" class="carousel-arrow next" id="featured-next"
+                aria-label="Next featured game">›</button>
             </div>
             <div class="carousel-dots" id="featured-dots" role="tablist" aria-label="Featured slides"></div>
           </section>
@@ -274,9 +283,11 @@
               <button type="button" class="block-more-btn" data-filter-tab="specials">BROWSE MORE</button>
             </div>
             <div class="carousel-frame specials-carousel">
-              <button type="button" class="carousel-arrow prev" id="specials-prev" aria-label="Previous special offers">‹</button>
+              <button type="button" class="carousel-arrow prev" id="specials-prev"
+                aria-label="Previous special offers">‹</button>
               <div class="specials-grid" id="specials-grid"></div>
-              <button type="button" class="carousel-arrow next" id="specials-next" aria-label="Next special offers">›</button>
+              <button type="button" class="carousel-arrow next" id="specials-next"
+                aria-label="Next special offers">›</button>
             </div>
             <div class="carousel-dots" id="specials-dots" role="tablist" aria-label="Special offer pages"></div>
           </section>
@@ -457,4 +468,5 @@
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>
